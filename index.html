@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message From Bear</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+        :root {
+            --bear-body: #8d5524;
+            --bear-ear-inner: #c68642;
+            --bear-muzzle: #c68642;
+            --bear-nose: #3d2314;
+            --bg-color-start: #fde7ef;
+            --bg-color-end: #fce4ec;
+            --msg-bg: #ffffff;
+            --heart-color: #e91e63;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: radial-gradient(circle, var(--bg-color-start), var(--bg-color-end));
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts in background */
+        body::before, body::after {
+            content: '❤️';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+
+        body::before {
+            top: 10%;
+            left: 10%;
+            animation-duration: 20s;
+        }
+
+        body::after {
+            bottom: 15%;
+            right: 5%;
+            font-size: 6rem;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .scene {
+            position: relative;
+            transform: scale(0.9);
+            animation: bear-bob 4s ease-in-out infinite;
+        }
+        
+        @keyframes bear-bob {
+            0% { transform: translateY(0) scale(0.9); }
+            50% { transform: translateY(-10px) scale(0.9); }
+            100% { transform: translateY(0) scale(0.9); }
+        }
+
+        @media (max-width: 600px) {
+            .scene {
+                transform: scale(0.7);
+            }
+        }
+        
+        .bear {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Envelope styling */
+        .message-container {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 5; /* lower layer */
+        }
+
+        .envelope {
+            width: 80px;
+            height: 60px;
+            background: var(--msg-bg);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .envelope:hover {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .envelope::after {
+            content: "✨";
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+        }
+
+        .envelope-heart {
+            font-size: 30px;
+            color: var(--heart-color);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* 💖 Cute Message Box 💖 */
+        .love-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(145deg, #fff0f6, #ffe6fa, #fff9ff);
+            padding: 35px 45px;
+            border-radius: 25px;
+            box-shadow: 0 12px 30px rgba(255, 182, 193, 0.4), 0 0 15px rgba(255, 105, 180, 0.2);
+            border: 3px solid rgba(255, 182, 193, 0.6);
+            text-align: center;
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.4s ease;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 20; /* higher layer */
+        }
+
+        .love-message.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .love-message::before,
+        .love-message::after {
+            content: '💖';
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            animation: float-hearts 4s infinite ease-in-out;
+        }
+
+        .love-message::before {
+            top: -10px;
+            left: 20px;
+            animation-delay: 0.3s;
+        }
+
+        .love-message::after {
+            bottom: -10px;
+            right: 20px;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes float-hearts {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            50% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 0.8; }
+        }
+
+        .love-message h1 {
+            margin: 0;
+            font-family: 'Pacifico', cursive;
+            color: #ff69b4;
+            font-size: 2.3rem;
+            text-shadow: 0 0 10px rgba(255, 192, 203, 0.6);
+            animation: text-bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes text-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .love-message .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: #ffb6c1;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .love-message .close-btn:hover {
+            color: #ff69b4;
+            transform: rotate(15deg);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <!-- Bear SVG -->
+        <svg class="bear" viewBox="0 0 100 100">
+            <circle cx="28" cy="55" r="10" fill="var(--bear-body)"/>
+            <circle cx="72" cy="55" r="10" fill="var(--bear-body)"/>
+            <circle cx="50" cy="70" r="25" fill="var(--bear-body)"/>
+            <circle cx="50" cy="35" r="20" fill="var(--bear-body)"/>
+            <circle cx="35" cy="20" r="7" fill="var(--bear-body)"/>
+            <circle cx="65" cy="20" r="7" fill="var(--bear-body)"/>
+            <circle cx="35" cy="20" r="4" fill="var(--bear-ear-inner)"/>
+            <circle cx="65" cy="20" r="4" fill="var(--bear-ear-inner)"/>
+            <ellipse cx="50" cy="40" rx="9" ry="7" fill="var(--bear-muzzle)"/>
+            <circle cx="50" cy="38" r="2" fill="var(--bear-nose)"/>
+            <circle cx="44" cy="33" r="1.5" fill="black"/>
+            <circle cx="56" cy="33" r="1.5" fill="black"/>
+        </svg>
+
+        <div class="message-container" id="messageContainer">
+            <div class="envelope">
+                <span class="envelope-heart">💌</span>
+            </div>
+        </div>
+
+        <div class="love-message" id="loveMessage">
+            <button class="close-btn" id="closeBtn">&times;</button>
+            <h1>You are my  bhondu behn  🫣😆🤭</h1>
+        </div>
+    </div>
+
+    <script>
+        const messageContainer = document.getElementById('messageContainer');
+        const loveMessage = document.getElementById('loveMessage');
+        const closeBtn = document.getElementById('closeBtn');
+
+        messageContainer.addEventListener('click', (event) => {
+            event.stopPropagation();
+            loveMessage.classList.add('show');
+        });
+        
+        closeBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            loveMessage.classList.remove('show');
+        });
+
+        document.body.addEventListener('click', () => {
+            if (loveMessage.classList.contains('show')) {
+                loveMessage.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>
